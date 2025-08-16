@@ -1,13 +1,79 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/style.css" />
     <script src="js/script.js" defer></script>
     <title>Gerador de Senhas V1</title>
-</head>
-<body>
-    
-</body>
+  </head>
+  <body>
+    <div id="register-container">
+      <div id="register-banner">
+        <div id="banner-layer">
+          <h1>Bem-Vindo ao Gerador de Senhas</h1>
+        </div>
+      </div>
+
+      <div id="register-form">
+        <h2>crie sua conta</h2>
+        <p>Registre-se para utilizar todas as funcionalidades do sistema!</p>
+
+        <div class="form-control">
+          <!-- NOME -->
+          <label for="name">Nome</label>
+          <input
+            type="text"
+            name="name"
+            id="name"
+            placeholder="Digite o seu nome"
+          />
+        </div>
+
+        <div class="form-control">
+          <!-- EMAIL -->
+          <label for="email">Email</label>
+          <input
+            type="email"
+            name="email"
+            id="email"
+            placeholder="Digite o seu email"
+          />
+        </div>
+
+        <div class="form-control">
+          <!-- SENHA -->
+          <label for="password">Senha</label>
+          <input
+            type="password"
+            name="password"
+            id="password"
+            placeholder="Digite a sua senha"
+          />
+        </div>
+
+        <p>
+          Quer ajuda para criar uma senha segura?
+          <span id="generate-password">Clique aqui.</span>
+        </p>
+
+        <div id="generated-password">
+          <p>Aqui está a sua senha:</p>
+          <h4></h4>
+        </div>
+
+        <div class="form-control">
+          <!-- CONFIRME A SENHA -->
+          <label for="password-confirm">Confirme a sua senha</label>
+          <input
+            type="password"
+            name="password-confirm"
+            id="password-confirm"
+            placeholder="Confirme a sua senha"
+          />
+        </div>
+        <input type="submit" value="Cadastrar" />
+      </div>
+    </div>
+  </body>
 </html>
