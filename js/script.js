@@ -2,6 +2,15 @@
 const generatePasswordBtn = document.querySelector("#generate-password");
 const generatedPasswordElement = document.querySelector("#generated-password");
 
+// novas funcionalidades
+const openCloseGeneratorBtn = document.querySelector("#open-generate-password");
+const generatePasswordContainer = document.querySelector("#generate-options");
+const lengthInput = document.querySelector("#length");
+const lettersInput = document.querySelector("#letters");
+const numbersInput = document.querySelector("#numbers");
+const symbolsInput = document.querySelector("#symbols");
+const copyPasswordBtn = document.querySelector("#copy-password");
+
 // funções
 // letras, números e símbolos
 const getLetterLowerCase = () => {
@@ -34,16 +43,31 @@ const generatePassword = (
   getSymbol
 ) => {
   let password = "";
-  const passwordLength = 10;
 
-  const generators = [
-    getLetterLowerCase,
-    getLetterUpperCase,
-    getNumber,
-    getSymbol,
-  ];
+  // segunda versão
+  const passwordLength = +lengthInput.value;
 
-  for (let i = 0; i < passwordLength; i += 4) {
+  const generators = [];
+
+  if (lettersInput.checked) {
+    generators.push(getLetterLowerCase, getLetterUpperCase);
+  }
+
+  if (numbersInput.checked) {
+    generators.push(getNumber);
+  }
+
+  if (symbolsInput.checked) {
+    generators.push(getSymbol);
+  }
+
+  console.log(generators.length);
+
+  if (generators.length === 0) {
+    return;
+  }
+
+  for (let i = 0; i < passwordLength; i += generators.length) {
     generators.forEach(() => {
       const randomValue =
         generators[Math.floor(Math.random() * generators.length)]();
@@ -66,4 +90,22 @@ generatePasswordBtn.addEventListener("click", () => {
     getNumber,
     getSymbol
   );
+});
+
+openCloseGeneratorBtn.addEventListener("click", () => {
+  generatePasswordContainer.classList.toggle("hide");
+});
+
+copyPasswordBtn.addEventListener("click", (e) => {
+  e.preventDefault();
+
+  const password = generatedPasswordElement.querySelector("h4").innerText;
+
+  navigator.clipboard.writeText(password).then(() => {
+    copyPasswordBtn.innerText = "Senha copiada com sucesso!";
+
+    setTimeout(() => {
+      copyPasswordBtn.innerText = "Copiar";
+    }, 2000);
+  });
 });
