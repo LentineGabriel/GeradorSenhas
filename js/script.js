@@ -1,6 +1,6 @@
 // seleção de elementos
 const generatePasswordBtn = document.querySelector("#generate-password");
-const generatedPasswordElement = document.querySelector("#generated-pasword");
+const generatedPasswordElement = document.querySelector("#generated-password");
 
 // funções
 // letras, números e símbolos
@@ -27,12 +27,43 @@ const getSymbol = () => {
   return symbols[Math.floor(Math.random() * symbols.length)];
 };
 
-console.log(getLetterLowerCase());
-console.log(getLetterUpperCase());
-console.log(getNumber());
-console.log(getSymbol());
+const generatePassword = (
+  getLetterLowerCase,
+  getLetterUpperCase,
+  getNumber,
+  getSymbol
+) => {
+  let password = "";
+  const passwordLength = 10;
+
+  const generators = [
+    getLetterLowerCase,
+    getLetterUpperCase,
+    getNumber,
+    getSymbol,
+  ];
+
+  for (let i = 0; i < passwordLength; i += 4) {
+    generators.forEach(() => {
+      const randomValue =
+        generators[Math.floor(Math.random() * generators.length)]();
+
+      password += randomValue;
+    });
+  }
+
+  password = password.slice(0, passwordLength);
+
+  generatedPasswordElement.style.display = "block";
+  generatedPasswordElement.querySelector("h4").innerText = password;
+};
 
 // eventos
 generatePasswordBtn.addEventListener("click", () => {
-  console.log("teste do botão");
+  generatePassword(
+    getLetterLowerCase,
+    getLetterUpperCase,
+    getNumber,
+    getSymbol
+  );
 });
